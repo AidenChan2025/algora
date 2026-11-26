@@ -3,6 +3,12 @@ defmodule AlgoraWeb.UserAuthTest do
 
   alias AlgoraWeb.UserAuth
 
+  describe "signed_in_path_from_context/1" do
+    test "routes personal users to the personal dashboard" do
+      assert UserAuth.signed_in_path_from_context("personal") == "/dashboard"
+    end
+  end
+
   describe "verify_login_code/2" do
     test "successfully verifies simple email token" do
       email = "test@example.com"
